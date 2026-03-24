@@ -1,0 +1,44 @@
+elaborado por : Juan Puentes
+
+Conclusiones del ejercicio de pruebas API con Karate Framework
+1️-Validación del proceso de registro de usuarios (Signup)
+
+Durante la ejecución de las pruebas del endpoint /signup, se verificó que el sistema permite la creación de nuevos usuarios cuando el nombre de usuario no existe previamente en el sistema. La respuesta del servicio fue correcta, retornando un objeto vacío {}, lo que indica que el registro se realizó satisfactoriamente.
+
+Adicionalmente, al intentar registrar un usuario ya existente, el sistema respondió con el mensaje de error "This user already exist.", confirmando que la API cuenta con un mecanismo de control para evitar duplicidad de usuarios.
+
+2️-Validación del proceso de autenticación (Login)
+
+En las pruebas realizadas sobre el endpoint /login, se identificó que cuando las credenciales ingresadas son correctas, el sistema devuelve un token de autenticación (Auth_token), lo cual confirma que el proceso de autenticación se ejecuta correctamente.
+
+Por otra parte, cuando se ingresan credenciales incorrectas, el sistema retorna un mensaje de error indicando que la contraseña es incorrecta, evitando el acceso al sistema.
+
+3️-Automatización de pruebas con Karate Framework
+
+El uso de Karate Framework permitió automatizar de manera eficiente la validación de los servicios REST, facilitando la definición de escenarios de prueba mediante archivos .feature y permitiendo validar:
+
+Código de estado de las respuestas.
+Estructura de los mensajes devueltos por la API.
+Contenido específico dentro de las respuestas.
+
+Esto permite ejecutar pruebas repetitivas de manera rápida y confiable, contribuyendo a la calidad del sistema.
+
+Validaciones adicionales que faltan (recomendadas)
+
+Durante el ejercicio se identificaron algunas validaciones que podrían incluirse para fortalecer las pruebas de la API.
+
+-Validación de campos obligatorios
+
+Probar qué ocurre si alguno de los campos obligatorios no se envía en la solicitud.
+
+Ejemplo:
+
+Username vacío
+Password vacío
+Request sin body
+
+Conclusión general
+
+Las pruebas realizadas sobre los servicios Signup y Login permitieron validar el funcionamiento básico de los procesos de registro y autenticación del sistema. La automatización mediante Karate Framework facilitó la ejecución y verificación de los escenarios planteados. Sin embargo, se identifican oportunidades de mejora relacionadas con la validación de entradas, manejo de errores y seguridad, las cuales podrían fortalecer la robustez y confiabilidad de la API.
+
+
